@@ -1,0 +1,24 @@
+PC Atölyesi
+
+Oyundaki markalar, ürün adları ve işletim sistemi hayalidir. Gerçek üreticilerle ilgisi yoktur. ESP32, CC1101, NRF24L01+, PN532 ve KeeLoq adları yalnızca parçaları ve yöntemleri tanıtmak için geçer; hakları sahiplerinindir.
+
+Bruce
+Kart masasındaki Bruce ekranı, açık kaynaklı Bruce yazılımının oyun için yeniden çizilmiş bir benzetimidir. Oyunda Bruce'un kodu ve görselleri yoktur, gerçek radyo sinyali yayılmaz.
+Bruce: BruceDevices, GNU AGPL 3.0. github.com/BruceDevices/firmware
+
+Bu oyun Godot Engine ile yapıldı. Godot Engine, MIT lisansıyla dağıtılır.
+Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+Tam metin: godotengine.org/license
+
+Yazı tipleri
+Open Sans: SIL Open Font License 1.1. Copyright 2020 The Open Sans Project Authors.
+JetBrains Mono: SIL Open Font License 1.1. Copyright 2020 The JetBrains Mono Project Authors.
+Tam metin: openfontlicense.org
+Başlık yazısı (Serigrafi) bu oyun için çizildi.
+
+Modeller, dokular ve sesler bu oyun için kodla üretildi.
+
+Uyum kütüphanesi (Linux klasöründeki uyum ve PC-Atolyesi.uyum)
+GNU C Library 2.35, Ubuntu 22.04 paketi 2.35-0ubuntu3.13, değiştirilmeden kullanıldı. GNU LGPL 2.1 ya da sonrası.
+Kaynak kodu: packages.ubuntu.com/source/jammy/glibc
+Lisans metni: gnu.org/licenses/old-licenses/lgpl-2.1.html

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Atölyesi</title>
+<meta name="description" content="Bilgisayar toplanan ve devre kurulan bir oyun. Windows ve Linux'ta tek komutla kurulur.">
+<meta name="theme-color" content="#0b110f">
+<link rel="icon" href="gorsel/simge.png">
+<style>
+@font-face{font-family:Serigrafi;src:url(gorsel/serigrafi.woff2);font-display:swap}
+@font-face{font-family:Kod;src:url(gorsel/mono.woff2);font-display:swap}
+:root{--zemin:#0b110f;--yuzey:#131b18;--cizgi:#2a3631;--ink:#e9e6dc;--soluk:#a3aca5;--altin:#d9ae5f}
+*{box-sizing:border-box}
+html{background:var(--zemin);color-scheme:dark}
+body{margin:0;color:var(--ink);font:18px/1.6 "Open Sans","Noto Sans","Segoe UI",sans-serif}
+.en{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:Serigrafi,"Segoe UI",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,84px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:23px;margin-bottom:4px}
+p{margin:0 0 14px;max-width:62ch}
+a{color:var(--altin);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--altin);outline-offset:3px}
+.giris{background:#000 url(gorsel/afis.jpg) right center/cover no-repeat}
+.giris .en{min-height:min(720px,56.25vw);display:flex;flex-direction:column;justify-content:center;padding-top:56px;padding-bottom:56px}
+.giris p{font-size:21px;max-width:25em;margin:18px 0 34px}
+.kur{width:min(560px,100%)}
+.sec{display:flex;gap:26px}
+.sec button{background:none;border:0;border-bottom:2px solid transparent;color:var(--soluk);font:inherit;padding:8px 0;min-height:44px;cursor:pointer}
+.sec button[aria-selected=true]{color:var(--ink);border-color:var(--altin)}
+.komut{background:var(--yuzey);border:1px solid var(--cizgi);padding:18px 20px}
+.komut code{display:block;font:16px/1.55 Kod,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.komut button{margin-top:16px;background:var(--altin);color:#14100a;border:0;font:inherit;font-weight:600;padding:10px 22px;min-height:46px;cursor:pointer}
+.giris .nasil{font-size:16px;color:var(--soluk);margin:14px 0 0;max-width:34em}
+section{padding:76px 0 0}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.iki{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:52px;align-items:center}
+pre{margin:0;background:#0c0c0c;border:1px solid var(--cizgi);padding:16px 0;font:clamp(8px,1.12vw,13px)/1.2 Kod,Consolas,monospace;overflow:hidden;display:flex;justify-content:center;height:calc(1.2em*22 + 34px)}
+.oyun{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px;margin-top:26px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;margin-bottom:14px}
+figcaption{color:var(--soluk)}figcaption h3{color:var(--ink)}
+table{border-collapse:collapse;width:100%;max-width:860px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-top:1px solid var(--cizgi);font-weight:400}
+th{width:11em;color:var(--soluk)}
+td code{font:15px/1.5 Kod,Consolas,monospace;overflow-wrap:anywhere}
+footer{margin-top:84px;border-top:1px solid var(--cizgi);padding:28px 0 60px;color:var(--soluk);font-size:16px}
+@media(max-width:820px){
+ body{font-size:17px}.en{padding:0 20px}
+ .giris{background-size:auto 62vw;background-position:right top}
+ .giris .en{min-height:0;padding-top:calc(62vw + 16px);padding-bottom:44px}.giris p{margin:12px 0 22px;font-size:19px}
+ .iki,.oyun{grid-template-columns:minmax(0,1fr);gap:30px}section{padding-top:56px}
+ pre{font-size:clamp(7px,2.5vw,13px)}
+ th,td{display:block;width:auto;padding-right:0}td{border:0;padding-top:0}th{padding-bottom:2px}
+}
+</style>
+</head>
+<body>
+<header class="giris"><div class="en">
+<h1>PC Atölyesi</h1>
+<p>Bilgisayar toplanan ve devre kurulan bir oyun. Doğru takarsan gerçekteki gibi çalışır, yanlış takarsan nedenini gösterir.</p>
+<div class="kur">
+ <div class="sec" role="tablist" aria-label="İşletim sistemi">
+  <button role="tab" id="s-lin" aria-controls="komut" aria-selected="true">Pardus ve Linux</button>
+  <button role="tab" id="s-win" aria-controls="komut" aria-selected="false">Windows</button>
+ </div>
+ <div class="komut" id="komut" role="tabpanel"><code id="kod">wget -qO- https://arsaliakbal-glitch.github.io/pc-atolyesi/kur.sh | bash</code><button id="kopya">Komutu kopyala</button></div>
+ <p class="nasil" id="nasil">Uçbirimi aç, komutu yapıştır, Enter'a bas. Yönetici parolası istemez.</p>
+</div>
+</div></header>
+<main class="en">
+<section aria-label="Tanıtım videosu"><video controls preload="none" playsinline poster="gorsel/video.jpg" src="gorsel/video.mp4"></video></section>
+<section class="iki">
+ <div><h2>Kurulurken bilgisayar toplanır</h2>
+ <p>Kurulum önce sistemine bakar ve oyunu ona uygun kipte kurar. Dosya indikçe kasaya sırayla güç kaynağı, anakart, işlemci ve ekran kartı girer.</p>
+ <p>İndirme bitince dosyalar denetlenir, fanlar döner ve oyun açılır.</p></div>
+ <pre id="ekran" role="img" aria-label="Kurulum sırasında uçbirimde parça parça toplanan bilgisayar çizimi"></pre>
+</section>
+<section>
+ <h2>Oyunda ne var</h2>
+ <div class="oyun">
+  <figure><img loading="lazy" width="1600" height="900" src="gorsel/2-hazir-bilgisayar.jpg" alt="Çalışma masasında toplanmış beyaz kasalı bilgisayar ve yanında parça listesi"><figcaption><h3>Bilgisayar masası</h3>Parçaları yuvalarına takar, vidalar, kabloları bağlar ve düğmeye basarsın.</figcaption></figure>
+  <figure><img loading="lazy" width="1600" height="900" src="gorsel/6-esp32-bruce.jpg" alt="Deney tahtasında ESP32, ekran ve radyo modülleriyle kurulmuş devre"><figcaption><h3>Kart masası</h3>Deney Kartı, ESP32 ve Çınar Pi ile devre kurar, programı yükler, sonucu görürsün.</figcaption></figure>
+  <figure><img loading="lazy" width="1600" height="900" src="gorsel/4-parca-arama.jpg" alt="Boş siyah kasa ve parça arama kutusu"><figcaption><h3>Serbest oyun</h3>Dört masada bütün parçalar açıktır. 21 devre ve dört bilgisayar hazır da gelir.</figcaption></figure>
+  <div><h3>Defter ve deneyler</h3><p>57 kısa konu ve 27 deney var. Önce ne olacağını tahmin edersin, sonra deneyip ölçülen sayıyı görürsün.</p><p>Biten işlerin soruları günler sonra yeniden gelir, öğrenilen unutulmaz.</p></div>
+ </div>
+</section>
+<section>
+ <h2>Kurmadan önce</h2>
+ <table>
+ <tr><th>Windows</th><td>Windows 10 ya da 11, 64 bit. İndirme 51 MB.</td></tr>
+ <tr><th>Linux</th><td>Pardus, Debian, Ubuntu ve benzerleri, 64 bit. İndirme 44 MB.</td></tr>
+ <tr><th>Donanım</th><td>2 GB boş bellek ve OpenGL 3.3 destekleyen ekran kartı. Takılırsa Ayarlar'dan görüntü kalitesini Düşük yap.</td></tr>
+ <tr><th>Elle indirme</th><td><a href="dosya/PC-Atolyesi-Windows.zip">Windows için zip</a>, <a href="dosya/PC-Atolyesi-Linux.tar.gz">Linux için tar.gz</a>. Klasöre çıkar; Windows'ta PC-Atolyesi.exe dosyasını, Linux'ta baslat.sh dosyasını çalıştır. Windows ilk açılışta uyarırsa Ek bilgi, sonra Yine de çalıştır.</td></tr>
+ <tr><th>Komut ne yapıyor</th><td>Yalnızca kendi klasörüne yazar ve menüye kısayol koyar. İçini okuyabilirsin: <a href="kur.sh">kur.sh</a>, <a href="kur.ps1">kur.ps1</a>.</td></tr>
+ <tr><th>Linux'ta kaldırma</th><td><code>wget -qO- https://arsaliakbal-glitch.github.io/pc-atolyesi/kur.sh | bash -s kaldir</code></td></tr>
+ <tr><th>Windows'ta kaldırma</th><td><code>$env:PCA_KALDIR=1; irm https://arsaliakbal-glitch.github.io/pc-atolyesi/kur.ps1 | iex</code></td></tr>
+ </table>
+</section>
+</main>
+<footer><div class="en">
+<p>Tasarım ödevi. Claude Opus 5.6 maximum effort modeliyle Pro planda yapıldı.</p>
+<p>Oyundaki bilgisayar markaları hayalidir. Godot Engine ile yapıldı. <a href="LISANSLAR.txt">Lisanslar</a></p>
+</div></footer>
+<script>
+const KOMUT={lin:['wget -qO- https://arsaliakbal-glitch.github.io/pc-atolyesi/kur.sh | bash',"Uçbirimi aç, komutu yapıştır, Enter'a bas. Yönetici parolası istemez."],
+win:['irm https://arsaliakbal-glitch.github.io/pc-atolyesi/kur.ps1 | iex',"Başlat menüsünden PowerShell'i aç, komutu yapıştır, Enter'a bas. Yönetici izni istemez."]};
+const $=i=>document.getElementById(i);let zaman;
+function sec(k){for(const x of['lin','win']){$('s-'+x).setAttribute('aria-selected',x===k);$('s-'+x).tabIndex=x===k?0:-1}
+ $('kod').textContent=KOMUT[k][0];$('nasil').textContent=KOMUT[k][1];$('komut').setAttribute('aria-labelledby','s-'+k);$('kopya').textContent='Komutu kopyala'}
+for(const x of['lin','win']){$('s-'+x).onclick=()=>sec(x);$('s-'+x).onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const y=x==='lin'?'win':'lin';sec(y);$('s-'+y).focus()}}}
+sec(/Windows/.test(navigator.userAgent)?'win':'lin');
+$('kopya').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('kod').textContent)}catch{const r=document.createRange();r.selectNodeContents($('kod'));const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}
+ $('kopya').textContent=ok?'Kopyalandı':'Seçildi, Ctrl+C ile kopyala';clearTimeout(zaman);zaman=setTimeout(()=>$('kopya').textContent='Komutu kopyala',2500)};
+// kurulumdaki çizimin aynısı
+const C={"P":[["Kasa",240,0,[[4,2,"╭────────────────────────────────────────────────╮"],[4,3,"│                                                │"],[4,4,"│                                                │"],[4,5,"│                                                │"],[4,6,"│                                                │"],[4,7,"│                                                │"],[4,8,"│                                                │"],[4,9,"│                                                │"],[4,10,"│                                                │"],[4,11,"│                                                │"],[4,12,"│                                                │"],[4,13,"├────────────────────────────────────────────────┤"],[4,14,"│                                                │"],[4,15,"│                                                │"],[4,16,"│                                                │"],[4,17,"╰────────────────────────────────────────────────╯"],[8,18,"▀▀▀"],[47,18,"▀▀▀"],[43,3,"┌───────┐"],[43,4,"│       │"],[43,5,"│       │"],[43,6,"│       │"],[43,7,"└───────┘"],[43,8,"┌───────┐"],[43,9,"│       │"],[43,10,"│       │"],[43,11,"│       │"],[43,12,"└───────┘"]]],["Güç kaynağı",246,10,[[6,14,"┌──────────────────┐"],[6,15,"│ VOLKAN      850W │"],[6,16,"└──────────────────┘"]]],["Anakart",65,22,[[8,3,"┌─ ANKA B650 ─────────────────┐"],[8,4,"│                             │"],[8,5,"│                             │"],[8,6,"│                             │"],[8,7,"│                             │"],[8,8,"│                             │"],[8,9,"│                             │"],[8,10,"│                             │"],[8,11,"│                             │"],[8,12,"└─────────────────────────────┘"]]],["İşlemci",252,36,[[15,5,"┌────┐"],[15,6,"│KORA│"],[15,7,"└────┘"]]],["Soğutucu",246,48,[[13,4,"┏━━━━━━━┓"],[13,5,"┃       ┃"],[13,6,"┃       ┃"],[13,7,"┃       ┃"],[13,8,"┗━━━━━━━┛"]]],["Bellek",136,60,[[26,4,"█ █"],[26,5,"█ █"],[26,6,"█ █"],[26,7,"█ █"],[26,8,"█ █"]]],["Disk",173,70,[[13,9,"▐ TAZI 1TB ▌"]]],["Ekran kartı",250,80,[[9,10,"█▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█"],[9,11,"█  SİMURG X70                  █"],[9,12,"█▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█"]]],["Kablolar",179,92,[[26,15,"━━━━━━━━━━━━━━━╯"],[41,14,"┃"],[41,13,"┃"],[41,12,"┃"],[41,11,"╮"]]]],"FAN":[["   │   "," ──●── ","   │   "],["  ╲ ╱  ","   ●   ","  ╱ ╲  "]],"KAY":[24,14,8,4,2,0]},GEN=58,YUK=22;
+const renk=n=>{if(n>=232){const v=8+(n-232)*10;return`rgb(${v},${v},${v})`}n-=16;const k=[0,95,135,175,215,255];return`rgb(${k[n/36|0]},${k[(n/6|0)%6]},${k[n%6]})`};
+function kare(yuzde,takili,adim,isik,no,yazi){
+ const g=Array.from({length:YUK+1},()=>Array(GEN+1).fill(null)),P=(x,y,c,s)=>{[...s].forEach((h,i)=>{if(x+i<=GEN)g[y][x+i]=[h,c]})};
+ const parca=(i,dx,c)=>C.P[i][3].forEach(([x,y,s])=>P(x+dx,y,c,s)),fan=(x,y,c)=>C.FAN[(no/(isik?1:3)|0)%2].forEach((s,i)=>P(x,y+i,c,s));
+ for(let i=0;i<takili;i++)parca(i,0,isik&&i===5?222:C.P[i][1]);const f=isik?179:244;
+ if(takili){fan(44,4,f);fan(44,9,f)}if(takili>4)fan(14,5,f);if(adim>=0)parca(takili,C.KAY[adim],C.P[takili][1]);
+ P(4,1,179,'PC Atölyesi');P(49,1,240,'1.5.0');const n=yuzde/2|0;P(4,20,179,'━'.repeat(n));P(4+n,20,237,'━'.repeat(50-n));P(4,21,252,yazi);P(4,22,240,'Ubuntu 22.04, normal kip');
+ let h='';for(let y=1;y<=YUK;y++){let son=null;for(let x=1;x<=GEN;x++){const[k,c]=g[y][x]||[' ',son];if(c!==son){if(son!==null)h+='</span>';if(c!==null)h+=`<span style="color:${renk(c)}">`;son=c}h+=k}if(son!==null)h+='</span>';h+='\n'}
+ $('ekran').innerHTML='<div>'+h+'</div>'}
+let t=0,takili=0,adim=0,no=0,bekle=0,gorunur=false;const SON=C.P.length;
+function ileri(){if(!gorunur)return;no++;const y=Math.min(100,t);
+ if(y<100||takili<SON){const k=takili<SON&&y>=C.P[takili][2];kare(y,takili,k?adim:-1,false,no,(k?C.P[takili][0]+' takılıyor':'İndiriliyor')+`, ${y*44/100|0} / 44 MB`);if(k&&++adim>=C.KAY.length){adim=0;takili++}t+=.8}
+ else{kare(100,SON,-1,true,no,bekle<40?'Dosyalar denetleniyor ve açılıyor':'Hazır. Oyun açılıyor');if(++bekle>100){t=takili=adim=bekle=0}}}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)kare(100,SON,-1,true,0,'Hazır. Oyun açılıyor');
+else{kare(0,0,-1,false,0,'İndiriliyor');new IntersectionObserver(e=>gorunur=e[0].isIntersecting).observe($('ekran'));setInterval(ileri,60)}
+</script>
+</body>
+</html>
