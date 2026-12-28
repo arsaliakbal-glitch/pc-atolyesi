@@ -3,7 +3,7 @@
 #   kur      wget -qO- https://arsaliakbal-glitch.github.io/pc-atolyesi/kur.sh | bash
 #   kaldır   wget -qO- https://arsaliakbal-glitch.github.io/pc-atolyesi/kur.sh | bash -s kaldir
 ana() {
-ADRES="${PCA_ADRES:-https://arsaliakbal-glitch.github.io/pc-atolyesi}"; SHA=cf7ccf09900369d9bf8636449d3b6192edfe1e308b4b5f9699dc21ccf2f7e586; BOY=44310733
+ADRES="${PCA_ADRES:-https://arsaliakbal-glitch.github.io/pc-atolyesi}"; SHA=b1914ef29bcedb48bf936f905223adae188bd3436ce41c1f18c0a3ab73b75176; BOY=47609129
 [ -n "$HOME" ] || { echo "Ev klasörü bulunamadı."; exit 1; }
 KOK="${PCA_KLASOR:-$HOME/.local/share/pc-atolyesi}"; MENU="$HOME/.local/share/applications/pc-atolyesi.desktop"
 DOSYALAR="PC-Atolyesi.x86_64 PC-Atolyesi.pck PC-Atolyesi.uyum baslat.sh simge.png OKUBENI.txt LISANSLAR.txt"
@@ -67,7 +67,7 @@ sahne() { # sahne yüzde durum isik; kasa yalnızca bir şey değişince yeniden
   [ $TAKILI -gt 4 ] && pervane 14 5 $n $h
   DEGIS=$K
   if [ $K = 1 ]; then parca $TAKILI ${KAY[ADIM]} ${RENK[TAKILI]}; ADIM=$((ADIM+1)); [ $ADIM -ge ${#KAY[@]} ] && { ADIM=0; TAKILI=$((TAKILI+1)); }; fi
-  P 4 1 179 "PC Atölyesi"; P 49 1 240 "1.5.0"
+  P 4 1 179 "PC Atölyesi"; P 49 1 240 "2.1.1"
   n=$(($1/2)); P 4 20 179 "${CIZGI:0:n}"; P $((4+n)) 20 237 "${CIZGI:n}"
   P 4 21 252 "$2$E[K"; P 4 22 240 "$SIS, $KIP$E[K"
   printf '%s' "$E[?2026h$O$E[?2026l"; KARE=$((KARE+1))
@@ -82,7 +82,7 @@ halka() { # açılış: altın rondela
 SB=$( { stty size </dev/tty; } 2>/dev/null ) || SB="0 0"; SAT=${SB% *}; SUT=${SB#* }
 if [ -t 1 ] && [ "$TERM" != dumb ] && [ "${SUT:-0}" -ge 60 ] && [ "${SAT:-0}" -ge 23 ]; then
   EKRAN=1; OX=$(((SUT-58)/2+1)); OY=$(((SAT-22)/2)); printf '%s' "$E[?1049h$E[?25l$E[?7l$E[2J"; halka
-else echo "PC Atölyesi 1.5.0"; echo "$SIS, $KIP"; fi
+else echo "PC Atölyesi 2.1.1"; echo "$SIS, $KIP"; fi
 
 # ---- indir: çizim gerçek yüzdeyi gösterir
 F="$GEC/oyun.tar.gz"; indir "$ADRES/dosya/PC-Atolyesi-Linux.tar.gz" "$F" 2>"$GEC/hata" & IS=$!

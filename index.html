@@ -94,15 +94,16 @@ footer{margin-top:84px;border-top:1px solid var(--cizgi);padding:28px 0 60px;col
   <figure><img loading="lazy" width="1600" height="900" src="gorsel/2-hazir-bilgisayar.jpg" alt="Çalışma masasında toplanmış beyaz kasalı bilgisayar ve yanında parça listesi"><figcaption><h3>Bilgisayar masası</h3>Parçaları yuvalarına takar, vidalar, kabloları bağlar ve düğmeye basarsın.</figcaption></figure>
   <figure><img loading="lazy" width="1600" height="900" src="gorsel/6-esp32-bruce.jpg" alt="Deney tahtasında ESP32, ekran ve radyo modülleriyle kurulmuş devre"><figcaption><h3>Kart masası</h3>Deney Kartı, ESP32 ve Çınar Pi ile devre kurar, programı yükler, sonucu görürsün.</figcaption></figure>
   <figure><img loading="lazy" width="1600" height="900" src="gorsel/4-parca-arama.jpg" alt="Boş siyah kasa ve parça arama kutusu"><figcaption><h3>Serbest oyun</h3>Dört masada bütün parçalar açıktır. 21 devre ve dört bilgisayar hazır da gelir.</figcaption></figure>
-  <div><h3>Defter ve deneyler</h3><p>57 kısa konu ve 27 deney var. Önce ne olacağını tahmin edersin, sonra deneyip ölçülen sayıyı görürsün.</p><p>Biten işlerin soruları günler sonra yeniden gelir, öğrenilen unutulmaz.</p></div>
+  <div><h3>Defter ve deneyler</h3><p>57 kısa konu ve 27 deney var. Önce ne olacağını tahmin edersin, sonra deneyip ölçülen sayıyı görürsün.</p><p>Biten işlerin soruları günler sonra yeniden gelir, öğrenilen unutulmaz.</p><h3>Dükkân ve sınıf yarışması</h3><p>Kendi dükkânını açar, müşterinin bütçesine göre bilgisayar toplar ya da tamir edersin. Yarışmada 2-4 takım sırayla soru bilir, arıza bulur.</p></div>
  </div>
 </section>
 <section>
  <h2>Kurmadan önce</h2>
  <table>
- <tr><th>Windows</th><td>Windows 10 ya da 11, 64 bit. İndirme 51 MB.</td></tr>
- <tr><th>Linux</th><td>Pardus, Debian, Ubuntu ve benzerleri, 64 bit. İndirme 44 MB.</td></tr>
+ <tr><th>Windows</th><td>Windows 10 ya da 11, 64 bit. İndirme 52 MB.</td></tr>
+ <tr><th>Linux</th><td>Pardus, Debian, Ubuntu ve benzerleri, 64 bit. İndirme 48 MB.</td></tr>
  <tr><th>Donanım</th><td>2 GB boş bellek ve OpenGL 3.3 destekleyen ekran kartı. Takılırsa Ayarlar'dan görüntü kalitesini Düşük yap.</td></tr>
+ <tr><th>Dokunmatik</th><td>Fare ve klavye ya da dokunmatik ekranla oynanır. Ekrana dokununca düğmeler kendiliğinden çıkar.</td></tr>
  <tr><th>Elle indirme</th><td><a href="dosya/PC-Atolyesi-Windows.zip">Windows için zip</a>, <a href="dosya/PC-Atolyesi-Linux.tar.gz">Linux için tar.gz</a>. Klasöre çıkar; Windows'ta PC-Atolyesi.exe dosyasını, Linux'ta baslat.sh dosyasını çalıştır. Windows ilk açılışta uyarırsa Ek bilgi, sonra Yine de çalıştır.</td></tr>
  <tr><th>Komut ne yapıyor</th><td>Yalnızca kendi klasörüne yazar ve menüye kısayol koyar. İçini okuyabilirsin: <a href="kur.sh">kur.sh</a>, <a href="kur.ps1">kur.ps1</a>.</td></tr>
  <tr><th>Linux'ta kaldırma</th><td><code>wget -qO- https://arsaliakbal-glitch.github.io/pc-atolyesi/kur.sh | bash -s kaldir</code></td></tr>
@@ -132,12 +133,12 @@ function kare(yuzde,takili,adim,isik,no,yazi){
  const parca=(i,dx,c)=>C.P[i][3].forEach(([x,y,s])=>P(x+dx,y,c,s)),fan=(x,y,c)=>C.FAN[(no/(isik?1:3)|0)%2].forEach((s,i)=>P(x,y+i,c,s));
  for(let i=0;i<takili;i++)parca(i,0,isik&&i===5?222:C.P[i][1]);const f=isik?179:244;
  if(takili){fan(44,4,f);fan(44,9,f)}if(takili>4)fan(14,5,f);if(adim>=0)parca(takili,C.KAY[adim],C.P[takili][1]);
- P(4,1,179,'PC Atölyesi');P(49,1,240,'1.5.0');const n=yuzde/2|0;P(4,20,179,'━'.repeat(n));P(4+n,20,237,'━'.repeat(50-n));P(4,21,252,yazi);P(4,22,240,'Ubuntu 22.04, normal kip');
+ P(4,1,179,'PC Atölyesi');P(49,1,240,'2.1.1');const n=yuzde/2|0;P(4,20,179,'━'.repeat(n));P(4+n,20,237,'━'.repeat(50-n));P(4,21,252,yazi);P(4,22,240,'Ubuntu 22.04, normal kip');
  let h='';for(let y=1;y<=YUK;y++){let son=null;for(let x=1;x<=GEN;x++){const[k,c]=g[y][x]||[' ',son];if(c!==son){if(son!==null)h+='</span>';if(c!==null)h+=`<span style="color:${renk(c)}">`;son=c}h+=k}if(son!==null)h+='</span>';h+='\n'}
  $('ekran').innerHTML='<div>'+h+'</div>'}
 let t=0,takili=0,adim=0,no=0,bekle=0,gorunur=false;const SON=C.P.length;
 function ileri(){if(!gorunur)return;no++;const y=Math.min(100,t);
- if(y<100||takili<SON){const k=takili<SON&&y>=C.P[takili][2];kare(y,takili,k?adim:-1,false,no,(k?C.P[takili][0]+' takılıyor':'İndiriliyor')+`, ${y*44/100|0} / 44 MB`);if(k&&++adim>=C.KAY.length){adim=0;takili++}t+=.8}
+ if(y<100||takili<SON){const k=takili<SON&&y>=C.P[takili][2];kare(y,takili,k?adim:-1,false,no,(k?C.P[takili][0]+' takılıyor':'İndiriliyor')+`, ${y*48/100|0} / 48 MB`);if(k&&++adim>=C.KAY.length){adim=0;takili++}t+=.8}
  else{kare(100,SON,-1,true,no,bekle<40?'Dosyalar denetleniyor ve açılıyor':'Hazır. Oyun açılıyor');if(++bekle>100){t=takili=adim=bekle=0}}}
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)kare(100,SON,-1,true,0,'Hazır. Oyun açılıyor');
 else{kare(0,0,-1,false,0,'İndiriliyor');new IntersectionObserver(e=>gorunur=e[0].isIntersecting).observe($('ekran'));setInterval(ileri,60)}

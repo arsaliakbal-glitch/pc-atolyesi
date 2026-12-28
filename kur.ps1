@@ -4,7 +4,7 @@
 & {
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
 function U($s) { [regex]::Unescape($s) }
-$adres = if ($env:PCA_ADRES) { $env:PCA_ADRES } else { 'https://arsaliakbal-glitch.github.io/pc-atolyesi' }; $sha = '2057dfa1707b753b34573fcd539f547f2e20032a28ca6ef60ab8682d2ba47a2f'; $boy = 50601718
+$adres = if ($env:PCA_ADRES) { $env:PCA_ADRES } else { 'https://arsaliakbal-glitch.github.io/pc-atolyesi' }; $sha = '888bc9be78508819354a132ae7ef8637ccba189e2c23d216348b235d303516b5'; $boy = 52439375
 $kok = if ($env:PCA_KLASOR) { $env:PCA_KLASOR } else { Join-Path $env:LOCALAPPDATA 'PC-Atolyesi' }
 $ad = (U 'PC At\u00f6lyesi'); $kisa = @((Join-Path ([Environment]::GetFolderPath('Programs')) "$ad.lnk"), (Join-Path ([Environment]::GetFolderPath('Desktop')) "$ad.lnk"))
 $dosyalar = 'PC-Atolyesi.exe', 'OKUBENI.txt', 'LISANSLAR.txt'
@@ -65,7 +65,7 @@ function Show-Sahne($yuzde, $durum, $isik) { # kasa yalnizca bir sey degisince y
   if ($d.takili -gt 0) { Add-Pervane 44 4 $c $h; Add-Pervane 44 9 $c $h }; if ($d.takili -gt 4) { Add-Pervane 14 5 $c $h }
   $d.degis = $kayan
   if ($kayan) { Add-Parca $d.takili $kay[$d.adim] $renk[$d.takili]; $d.adim++; if ($d.adim -ge $kay.Count) { $d.adim = 0; $d.takili++ } }
-  Add-Yer 4 1 179 $ad; Add-Yer 49 1 240 '1.5.0'
+  Add-Yer 4 1 179 $ad; Add-Yer 49 1 240 '2.1.1'
   $n = [int][math]::Floor($yuzde / 2); Add-Yer 4 20 179 $cizgi.Substring(0, $n); Add-Yer (4 + $n) 20 237 $cizgi.Substring($n)
   Add-Yer 4 21 252 "$durum$e[K"; Add-Yer 4 22 240 $sis
   [Console]::Write("$e[?2026h" + $o.ToString() + "$e[?2026l"); $d.kare++
@@ -79,7 +79,7 @@ if (-not [Console]::IsOutputRedirected -and $gen -ge 60 -and $yuk -ge 23) {
   [void]$o.Clear(); Add-Yer 23 10 252 $ad; [Console]::Write($o.ToString()); Start-Sleep -Milliseconds 450
   for ($i = 0; $i -lt 12; $i++) { [void]$o.Clear(); Add-Yer $hx[$i] $hy[$i] 240 '  '; [Console]::Write($o.ToString()); Start-Sleep -Milliseconds 20 }
   [void]$o.Clear(); Add-Yer 23 10 240 (' ' * 11); [Console]::Write($o.ToString())
-} else { Write-Host "$ad 1.5.0"; Write-Host $sis }
+} else { Write-Host "$ad 2.1.1"; Write-Host $sis }
 
 $f = Join-Path $s.gec 'oyun.zip'; $w = New-Object Net.WebClient; $is = $w.DownloadFileTaskAsync("$adres/dosya/PC-Atolyesi-Windows.zip", $f); $son = -1
 while ($true) {
